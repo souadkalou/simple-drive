@@ -27,6 +27,25 @@ class BlobsController < ApplicationController
     }, status: :created
   end
 
+
+    def show
+    blob = Blob.find_by(blob_id: params[:id])
+
+    if blob.nil?
+      return render json: { error: "blob not found" }, status: :not_found
+    end
+
+    bytes = storage.retrieve(blob.blob_id)
+
+    render json: {
+      id: blob.blob_id,
+      data: Base64.strict_encode64(bytes),
+      size: blob.size.to_s,
+      created_at: blob.created_at.utc.iso8601
+    }
+  end
+
+
   private
 
   def storage
