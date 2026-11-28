@@ -40,11 +40,11 @@ class S3Storage < BaseStorage
     # 1. Canonical request
     signed_headers    = "host;x-amz-content-sha256;x-amz-date"
     canonical_headers = "host:#{host}\nx-amz-content-sha256:#{payload_hash}\nx-amz-date:#{amz_date}\n"
-    canonical_request = [method, path, "", canonical_headers, signed_headers, payload_hash].join("\n")
+    canonical_request = [ method, path, "", canonical_headers, signed_headers, payload_hash ].join("\n")
 
     # 2. String to sign
     scope          = "#{date}/#{@region}/s3/aws4_request"
-    string_to_sign = ["AWS4-HMAC-SHA256", amz_date, scope, Digest::SHA256.hexdigest(canonical_request)].join("\n")
+    string_to_sign = [ "AWS4-HMAC-SHA256", amz_date, scope, Digest::SHA256.hexdigest(canonical_request) ].join("\n")
 
     # 3 + 4. Signing key and signature
     signature = OpenSSL::HMAC.hexdigest("SHA256", signing_key(date), string_to_sign)

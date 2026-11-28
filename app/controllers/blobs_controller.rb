@@ -48,6 +48,4 @@ class BlobsController < ApplicationController
 
 
   private
-
-  
 end
