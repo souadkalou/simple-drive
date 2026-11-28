@@ -17,8 +17,9 @@ class BlobsController < ApplicationController
       return render json: { error: "a blob with this id already exists" }, status: :conflict
     end
 
-    storage.store(id, bytes)
-    blob = Blob.create!(blob_id: id, size: bytes.bytesize, storage_backend: "local")
+    backend_name = StorageFactory.current_name
+    StorageFactory.build(backend_name).store(id, bytes)
+    blob = Blob.create!(blob_id: id, size: bytes.bytesize, storage_backend: backend_name)
 
     render json: {
       id: blob.blob_id,
@@ -35,7 +36,7 @@ class BlobsController < ApplicationController
       return render json: { error: "blob not found" }, status: :not_found
     end
 
-    bytes = storage.retrieve(blob.blob_id)
+    bytes = StorageFactory.build(blob.storage_backend).retrieve(blob.blob_id)
 
     render json: {
       id: blob.blob_id,

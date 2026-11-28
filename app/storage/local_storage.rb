@@ -1,8 +1,8 @@
 require "digest"
 require "fileutils"
 
-class LocalStorage
-  def initialize(root_path)
+class LocalStorage < BaseStorage
+    def initialize(root_path)
     @root_path = root_path
     FileUtils.mkdir_p(@root_path)
   end
