@@ -32,3 +32,8 @@
 /config/*.key
 
 /config/credentials.yml.enc
+
+# Deployment files (kept locally, not published)
+/.kamal/
+/config/deploy.yml
+/bin/kamal
