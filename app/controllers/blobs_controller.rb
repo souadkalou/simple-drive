@@ -49,7 +49,5 @@ class BlobsController < ApplicationController
 
   private
 
-  def storage
-    LocalStorage.new(ENV.fetch("LOCAL_STORAGE_PATH", Rails.root.join("tmp", "blobs").to_s))
-  end
+  
 end
