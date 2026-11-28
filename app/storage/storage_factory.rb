@@ -7,6 +7,8 @@ class StorageFactory
     case name
     when "local"
       LocalStorage.new(ENV.fetch("LOCAL_STORAGE_PATH", Rails.root.join("tmp", "blobs").to_s))
+    when "database"
+      DatabaseStorage.new
     else
       raise ArgumentError, "Unknown storage backend: #{name}"
     end

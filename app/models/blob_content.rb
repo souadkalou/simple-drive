@@ -1,0 +1,2 @@
+class BlobContent < ApplicationRecord
+end
