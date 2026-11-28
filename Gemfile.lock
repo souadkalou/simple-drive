@@ -155,6 +155,9 @@ GEM
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     msgpack (1.8.7)
+    net-ftp (0.3.9)
+      net-protocol
+      time
     net-imap (0.6.8)
       date
       net-protocol
@@ -321,6 +324,8 @@ GEM
     thruster (0.1.28)
     thruster (0.1.28-aarch64-linux)
     thruster (0.1.28-x86_64-linux)
+    time (0.5.0)
+      date
     timeout (0.6.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -354,6 +359,7 @@ DEPENDENCIES
   dotenv (~> 3.2)
   image_processing (~> 1.2)
   kamal
+  net-ftp (~> 0.3.9)
   puma (>= 5.0)
   rails (~> 8.1.4, >= 8.1.4.1)
   rubocop-rails-omakase

@@ -17,6 +17,14 @@ class StorageFactory
         secret_key: ENV.fetch("S3_SECRET_KEY"),
         region:     ENV.fetch("S3_REGION", "us-east-1")
       )
+    when "ftp"
+      FtpStorage.new(
+        host:      ENV.fetch("FTP_HOST"),
+        port:      ENV.fetch("FTP_PORT", "21"),
+        username:  ENV.fetch("FTP_USERNAME"),
+        password:  ENV.fetch("FTP_PASSWORD"),
+        directory: ENV.fetch("FTP_DIRECTORY", "/")
+      )
     else
       raise ArgumentError, "Unknown storage backend: #{name}"
     end

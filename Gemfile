@@ -50,3 +50,5 @@ group :development, :test do
 end
 
 gem "dotenv", "~> 3.2", groups: [:development, :test]
+
+gem "net-ftp", "~> 0.3.9"
